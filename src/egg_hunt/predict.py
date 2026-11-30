@@ -1,8 +1,8 @@
 import numpy as np
 from keras.models import load_model as keras_load_model
 
-from egg_hunt.config import CLASS_NAMES, RAW_DATA, MODEL_PATH
-from egg_hunt.preprocessing import preprocess_batch, preprocess_image
+from egg_hunt.config import CLASS_NAMES, RAW_DATA, CLASS_MODEL_PATH
+from egg_hunt.image_utils import preprocess_batch, preprocess_image
 
 
 def load_model(path):
@@ -46,8 +46,8 @@ if __name__ == "__main__":
     row = test_df.sample(1).iloc[0]
     egg = crop_egg(row)
 
-    model = load_model(MODEL_PATH)
-    print(MODEL_PATH)
+    model = load_model(CLASS_MODEL_PATH)
+    print(CLASS_MODEL_PATH)
 
     result = predict(model, egg)[0]
     print(f"True label: {row['category_name']}")

@@ -28,8 +28,8 @@ data/
 
 # Saved models
 models/
-class_models/
-yolo_models/
+models_class/
+models_yolo/
 *.joblib
 *.h5
 
