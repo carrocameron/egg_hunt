@@ -7,13 +7,13 @@ import io
 from fastapi import FastAPI, UploadFile
 from PIL import Image
 
-from egg_hunt.config import MODEL_PATH
+from egg_hunt.config import CLASS_MODEL_PATH
 from egg_hunt.predict import load_model, predict
 
 app = FastAPI()
 
 # Load the model once at startup, not on every request
-app.state.model = load_model(MODEL_PATH)
+app.state.model = load_model(CLASS_MODEL_PATH)
 
 
 @app.get("/")
