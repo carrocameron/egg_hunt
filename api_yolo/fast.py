@@ -1,13 +1,19 @@
 import base64
 import io
+import json
+
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, UploadFile, responses
 from PIL import Image, UnidentifiedImageError
 from ultralytics import YOLO
 
 from egg_hunt.config import YOLO_MODEL_PATH
 from egg_hunt.image_utils import crop_from_bbox, load_image
+
+def _chunks(data: bytes, size: int = 1024 * 1024):
+    for i in range(0, len(data), size):
+        yield data[i:i + size]
 
 
 def image_to_base64(image: Image.Image) -> str:
@@ -71,7 +77,8 @@ async def predict_endpoint(img: UploadFile = File(...)):
                 "confidence": float(box.conf[0].item()),
             })
 
-    return {
+    payload = json.dumps({
         "annotated_image": image_to_base64(annotated_image),
         "detections": detections,
-    }
+    }).encode("utf-8")
+    return responses.StreamingResponse(_chunks(payload), media_type="application/json")
