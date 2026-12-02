@@ -67,11 +67,11 @@ docker-deploy-yolo:
 
 
 docker-update-class:
-	docker-build-cloud-class
-	docker-push-class
-	docker-deploy-class
+	make docker-build-cloud-class
+	make docker-push-class
+	make docker-deploy-class
 
 docker-update-yolo:
-	docker-build-cloud-yolo
-	docker-push-yolo
-	docker-deploy-yolo
+	make docker-build-cloud-yolo
+	make docker-push-yolo
+	make docker-deploy-yolo
