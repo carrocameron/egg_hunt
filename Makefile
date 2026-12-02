@@ -70,6 +70,7 @@ docker-update-class:
 	docker-build-cloud-class
 	docker-push-class
 	docker-deploy-class
+
 docker-update-yolo:
 	docker-build-cloud-yolo
 	docker-push-yolo
