@@ -52,7 +52,6 @@ docker-deploy-class:
 	    --region $(GCP_REGION) \
 	    --project $(GCP_PROJECT_ID) \
 	    --port 8080 \
-	    --memory 2Gi \
 	    --allow-unauthenticated
 
 # PyTorch + YOLO also need more than the default
@@ -62,5 +61,15 @@ docker-deploy-yolo:
 	    --region $(GCP_REGION) \
 	    --project $(GCP_PROJECT_ID) \
 	    --port 8080 \
-	    --memory 2Gi \
 	    --allow-unauthenticated
+
+
+docker-update-class:
+	make docker-build-cloud-class
+	make docker-push-class
+	make docker-deploy-class
+
+docker-update-yolo:
+	make docker-build-cloud-yolo
+	make docker-push-yolo
+	make docker-deploy-yolo
