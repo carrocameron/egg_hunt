@@ -2,11 +2,11 @@
 
 **Detecting and classifying intestinal parasite eggs in microscopy images.**
 
-Egg Hunt takes a microscope photo of a stool sample, finds every parasite egg in it and tells you which species each one is likely to be. It was built in two weeks as the final project of the Le Wagon Data Science & AI bootcamp in Tokyo (batch 2026).
+Egg Hunt takes a microscope photo of a stool sample, finds every parasite egg in it and tells you which species each one is likely to be. It was built in two weeks as the final project of the Le Wagon Data Science & AI bootcamp in Tokyo (batch #2359, 2026).
 
 Diagnosing parasitic infections still mostly comes down to a trained person looking through a microscope and counting eggs by eye. It's slow and it takes expertise that many clinics don't have. Egg Hunt is a proof of concept showing that a two-stage computer vision pipeline can do a first pass automatically.
 
-**Team:** Caroline Cameron · Alberto Sticher · Andrew Ou
+**Developed by:** Caroline Cameron · Alberto Sticher
 
 ---
 
@@ -32,7 +32,7 @@ Diagnosing parasitic infections still mostly comes down to a trained person look
 
 ### The 11 classes
 
-*Ascaris lumbricoides* · *Capillaria philippinensis* · *Enterobius vermicularis* · *Fasciolopsis buski* · Hookworm · *Hymenolepis diminuta* · *Hymenolepis nana* · *Opisthorchis viverrine* · *Paragonimus* spp. · *Taenia* spp. · *Trichuris trichiura*
+*Ascaris lumbricoides* · *Capillaria philippinensis* · *Enterobius vermicularis* · *Fasciolopsis buski* · Hookworm · *Hymenolepis diminuta* · *Hymenolepis nana* · *Opisthorchis viverrini* · *Paragonimus* spp. · *Taenia* spp. · *Trichuris trichiura*
 
 ### Data
 
